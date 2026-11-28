@@ -241,9 +241,6 @@
       "yarn *": "allow",
       "yq *": "allow"
     },
-    "context7_*": {
-      "*": "allow"
-    },
     "deepwiki_*": {
       "*": "allow"
     },
@@ -335,6 +332,9 @@
       "*": "allow"
     },
     "deepwiki_ask_wiki_question": {
+      "*": "allow"
+    },
+    "board_post": {
       "*": "allow"
     }
   },
