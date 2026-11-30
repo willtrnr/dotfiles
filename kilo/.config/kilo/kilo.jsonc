@@ -23,7 +23,7 @@
             ]
           },
           "limit": {
-            "context": 131072,
+            "context": 98304,
             "output": 16384
           }
         },
@@ -40,7 +40,7 @@
             ]
           },
           "limit": {
-            "context": 262144,
+            "context": 196608,
             "output": 16384
           }
         },
@@ -57,7 +57,7 @@
             ]
           },
           "limit": {
-            "context": 196608,
+            "context": 163840,
             "output": 16384
           }
         },
@@ -74,7 +74,7 @@
             ]
           },
           "limit": {
-            "context": 163840,
+            "context": 131072,
             "output": 16384
           }
         },
@@ -91,7 +91,7 @@
             ]
           },
           "limit": {
-            "context": 262144,
+            "context": 196608,
             "output": 16384
           }
         },
@@ -108,7 +108,7 @@
             ]
           },
           "limit": {
-            "context": 131072,
+            "context": 98304,
             "output": 16384
           }
         },
@@ -125,7 +125,7 @@
             ]
           },
           "limit": {
-            "context": 524288,
+            "context": 262144,
             "output": 16384
           }
         }
