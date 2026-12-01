@@ -336,6 +336,12 @@
     },
     "board_post": {
       "*": "allow"
+    },
+    "github_search_code": {
+      "*": "allow"
+    },
+    "github_get_file_contents": {
+      "*": "allow"
     }
   },
   "mcp": {
