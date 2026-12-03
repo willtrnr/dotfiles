@@ -243,6 +243,7 @@
       "tree *": "allow",
       "true": "allow",
       "uniq *": "allow",
+      "uv *": "allow",
       "wc *": "allow",
       "where *": "allow",
       "which *": "allow",
