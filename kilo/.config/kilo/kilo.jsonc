@@ -2,7 +2,10 @@
   "$schema": "https://app.kilo.ai/config.json",
   "model": "{file:~/.config/kilo/model}",
   "small_model": "{file:~/.config/kilo/small_model}",
-  "enabled_providers": ["local", "{file:~/.config/kilo/gateway_provider}"],
+  "enabled_providers": [
+    "local",
+    "{file:~/.config/kilo/gateway_provider}"
+  ],
   "provider": {
     "local": {
       "name": "Local",
@@ -12,7 +15,7 @@
       },
       "models": {
         "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP": {
-          "name": "Qwen3.8 27B TURBO Fable Cold Fusion 735 882 Heretic Uncensored NEO CODER MAX MTP",
+          "name": "Qwen3.8 27B TURBO Fable Cold Fusion 735 882 Heretic Uncensored NEO CODER MAX",
           "tool_call": true,
           "reasoning": true,
           "modalities": {
@@ -46,7 +49,7 @@
           }
         },
         "google/gemma-4-12B-it": {
-          "name": "gemma 4 12B it",
+          "name": "Gemma 4 12B Instruct",
           "tool_call": true,
           "reasoning": true,
           "modalities": {
@@ -63,7 +66,7 @@
           }
         },
         "google/gemma-4-26B-A4B-it": {
-          "name": "gemma 4 26B A4B it",
+          "name": "Gemma 4 26B A4B Instruct",
           "tool_call": true,
           "reasoning": true,
           "modalities": {

@@ -150,6 +150,7 @@ models:
           output: "${max-tokens}"
 
   DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP:
+    name: Qwen3.8 27B TURBO Fable Cold Fusion 735 882 Heretic Uncensored NEO CODER MAX
     cmd: >-
       ${llama-server-hf-gguf}
       --hf-file Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-LOW-MTP-${quant}.gguf
@@ -167,6 +168,7 @@ models:
       context: *ctx
 
   empero-ai/Qwen3.8-9B-Distill:
+    name: Qwen3.8 9B Distill
     cmd: >-
       ${llama-server-hf-gguf}
       ${qwen38-common}
@@ -182,6 +184,7 @@ models:
       context: *ctx
 
   google/gemma-4-12B-it:
+    name: Gemma 4 12B Instruct
     cmd: >-
       ${llama-server-hf}
       ${gemma-common}
@@ -200,6 +203,7 @@ models:
       context: *ctx
 
   google/gemma-4-26B-A4B-it:
+    name: Gemma 4 26B A4B Instruct
     cmd: >-
       ${llama-server-hf}
       ${gemma-common}
@@ -219,6 +223,7 @@ models:
       context: *ctx
 
   nvidia/NVIDIA-Nemotron-3-Nano-4B:
+    name: NVIDIA Nemotron 3 Nano 4B
     cmd: >-
       ${llama-server-hf-gguf}
       ${nemotron-common}
@@ -233,6 +238,7 @@ models:
       context: *ctx
 
   poolside/Laguna-XS-2.1:
+    name: Laguna XS 2.1
     cmd: >-
       ${llama-server-hf-gguf}
       ${laguna-common}
@@ -248,6 +254,7 @@ models:
       context: *ctx
 
   tngtech/NVIDIA-Nemotron-3.5-Lightning-30B-A3B:
+    name: NVIDIA Nemotron 3.5 Lightning 30B A3B
     cmd: >-
       ${llama-server-hf-gguf}
       ${nemotron-common}

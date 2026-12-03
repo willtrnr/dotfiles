@@ -4,7 +4,7 @@ jq --argjson models "$(curl -q http://localhost:12434/v1/models)" '.
   | .provider.local.models = add(
       $models | .data[] | select(.meta.llamaswap.embedding // false | not) | {
         (.id): {
-          name: .id | split("/") | .[-1] | gsub("[\\s_-]+"; " "),
+          name: .name // (.id | split("/") | .[-1] | gsub("[\\s_-]+"; " ")),
           tool_call: .capabilities.function_calling,
           reasoning: .meta.llamaswap.reasoning,
           modalities: {
@@ -19,4 +19,4 @@ jq --argjson models "$(curl -q http://localhost:12434/v1/models)" '.
         model: .id,
       } * (.meta.llamaswap.kilo // {})
     )
-' "$(dirname -- $(readlink -f -- "$0"))/kilo.jsonc"
+' "$(dirname -- "$(readlink -f -- "$0")")/kilo.jsonc"
