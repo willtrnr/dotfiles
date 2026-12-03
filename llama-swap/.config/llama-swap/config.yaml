@@ -36,12 +36,16 @@ macros:
 
   ctx: ${ctx-32b}
   max-tokens: 16384
+  reasoning-budget: 8192
   draft-n-max: 2
 
   checkpoints: 4
   checkpoint-step: 8192
 
   temp: 0.6
+  top-k: 20
+  top-p: 0.95
+  min-p: 0.05
 
   llama-server-bin: /usr/bin/llama-server
 
@@ -103,29 +107,29 @@ macros:
     --ubatch-size 512
     --n-predict ${max-tokens}
     --temperature ${temp}
-    --top-p 0.95
-    --min-p 0.0
-    --repeat-penalty 1.0
-    --presence-penalty 0.0
+    --top-k ${top-k}
+    --top-p ${top-p}
+    --min-p ${min-p}
     --reasoning on
+    --reasoning-budget ${reasoning-budget}
 
   gemma-common: >-
     ${common}
-    --top-k 64
+    --repeat-last-n 4096
+    --repeat-penalty 1.08
+    --dry-multiplier 0.8
+    --dry-penalty-last-n 4096
 
   laguna-common: >-
     ${common}
-    --top-k 20
     --reasoning-preserve
 
   nemotron-common: >-
     ${common}
-    --top-k 20
     --reasoning-preserve
 
   qwen38-common: >-
     ${common}
-    --top-k 20
 
 models:
   .unused:
@@ -133,6 +137,9 @@ models:
     unlisted: true
     filters: &filters
       stripParams: "top_k,top_p,min_p"
+      setParams:
+        temperature?: ${temp}
+        max_tokens?: ${max-tokens}
     metadata: &metadata
       temperature: "${temp}"
       max_tokens: "${max-tokens}"
@@ -182,6 +189,8 @@ models:
       model: ${MODEL_ID}-qat-q4_0-gguf
       quant: Q4_0
       ctx: &ctx ${ctx-12b}
+      temp: 1.0
+      top-k: 64
     filters: *filters
     metadata: *metadata
     capabilities:
@@ -199,6 +208,8 @@ models:
       model: ${MODEL_ID}-qat-q4_0-gguf
       quant: Q4_0
       ctx: &ctx ${ctx-24b}
+      temp: 1.0
+      top-k: 64
     filters: *filters
     metadata: *metadata
     capabilities:
