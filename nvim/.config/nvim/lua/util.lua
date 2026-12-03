@@ -41,6 +41,19 @@ function M.if_nil(value, default)
    return value
 end
 
+---When value is trythy, return if_true otherwise if_false
+---@generic T
+---@param value any
+---@param if_true T
+---@param if_false T
+function M.ternary(value, if_true, if_false)
+   if value then
+   return if_true
+   else
+      return if_false
+   end
+end
+
 ---Apply a side-effecting function to a value, then return the value
 ---@generic T
 ---@param value T

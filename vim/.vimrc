@@ -152,6 +152,7 @@ if has('nvim')
   Plug 'scalameta/nvim-metals'
   Plug 'someone-stole-my-name/yaml-companion.nvim'
   Plug 'thehamsta/nvim-dap-virtual-text'
+  Plug 'olimorris/codecompanion.nvim'
 endif
 
 call plug#end()

@@ -132,6 +132,9 @@
       }
     }
   },
+  "experimental": {
+    "openTelemetry": false
+  },
   "sandbox": {
     "enabled": true,
     "network": "allow",
@@ -254,18 +257,18 @@
     "external_directory": {
       "/run/*": "allow",
       "/tmp/*": "allow",
-      "{env:HOME}/.cache/*": "allow",
-      "{env:HOME}/.cargo/*": "allow",
-      "{env:HOME}/.dotfiles/kilo/*": "allow",
-      "{env:HOME}/.dotnet/*": "allow",
-      "{env:HOME}/.ivy2/*": "allow",
-      "{env:HOME}/.kilo/skills/*": "allow",
-      "{env:HOME}/.local/share/cargo/*": "allow",
-      "{env:HOME}/.local/share/kilo/*": "allow",
-      "{env:HOME}/.local/share/rustup/toolchains/*": "allow",
-      "{env:HOME}/.local/share/yarn/*": "allow",
-      "{env:HOME}/.sbt/*": "allow",
-      "{env:HOME}/go/*": "allow"
+      "~/.cache/*": "allow",
+      "~/.cargo/*": "allow",
+      "~/.dotfiles/kilo/*": "allow",
+      "~/.dotnet/*": "allow",
+      "~/.ivy2/*": "allow",
+      "~/.kilo/skills/*": "allow",
+      "~/.local/share/cargo/*": "allow",
+      "~/.local/share/kilo/*": "allow",
+      "~/.local/share/rustup/toolchains/*": "allow",
+      "~/.local/share/yarn/*": "allow",
+      "~/.sbt/*": "allow",
+      "~/go/*": "allow"
     },
     "ghidra_*": {
       "*": "allow"

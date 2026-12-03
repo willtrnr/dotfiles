@@ -619,3 +619,30 @@ vim.api.nvim_create_autocmd("FileType", {
 require("nvim-dap-virtual-text").setup({ ---@diagnostic disable-line: missing-fields
    enabled = true,
 })
+
+--
+-- Clanker
+--
+
+require("codecompanion").setup({
+   adapters = {
+      http = {
+         ["local"] = function()
+            return require("codecompanion.adapters").extend("openai_compatible", {
+               env = {
+                  url = "http://localhost:12434",
+                  api_key = "sk-local",
+               },
+            })
+         end,
+      },
+   },
+   interactions = {
+      chat = {
+         adapter = "kilocode",
+      },
+   },
+   opts = {
+      log_level = "INFO",
+   },
+})
