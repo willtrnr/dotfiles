@@ -47,7 +47,10 @@ snacks.setup({
       },
    },
    explorer = { enabled = true },
-   image = { enabled = true },
+   image = {
+      enabled = true,
+      force = vim.env["TERM"] == "wezterm",
+   },
    indent = {
       enabled = true,
       indent = {
@@ -64,7 +67,26 @@ snacks.setup({
       enabled = true,
       icon_pos = "title",
    },
-   picker = { enabled = true },
+   picker = {
+      enabled = true,
+      layout = function(source)
+         return {
+            cycle = true,
+            preset = util.ternary(
+               source ~= nil and (string.match(source, "[Ff]ile") or string.match(source, "[Gg]rep")),
+               vim.o.columns >= 120 and "default" or "vertical",
+               "select"
+            ),
+         }
+      end,
+      matcher = {
+         sort_empty = true,
+         cwd_bonus = true,
+         frecency = true,
+         history_bonus = true,
+      },
+      ui_select = true,
+   },
    rename = { enabled = true },
    scope = { enabled = true },
    styles = {
@@ -138,11 +160,11 @@ util.noremap("n", "<leader>t", util.thunk(snacks.explorer.open))
 local fff = require("fff")
 fff.setup({})
 
-vim.api.nvim_create_user_command('FFFDownload', function()
-   require("fff.download").download_or_build_binary()
-end, {
-   desc = "Download or build the FFF binary",
-})
+vim.api.nvim_create_user_command(
+   "FFFDownload",
+   function() require("fff.download").download_or_build_binary() end,
+   { desc = "Download or build the FFF binary", }
+)
 
 util.noremap("n", "<leader><Tab>", util.thunk(fff.find_files))
 util.noremap("n", "<leader><S-Tab>", util.thunk(fff.live_grep))
@@ -624,7 +646,8 @@ require("nvim-dap-virtual-text").setup({ ---@diagnostic disable-line: missing-fi
 -- Clanker
 --
 
-require("codecompanion").setup({
+local codecompanion = require("codecompanion")
+codecompanion.setup({
    adapters = {
       http = {
          ["local"] = function()
@@ -641,8 +664,15 @@ require("codecompanion").setup({
       chat = {
          adapter = "kilocode",
       },
+      inline = {
+         adapter = "kilocode",
+      },
    },
-   opts = {
-      log_level = "INFO",
+   display = {
+      action_palette = {
+         provider = "snacks",
+      },
    },
 })
+
+util.noremap({ "n", "v" }, "<leader><S-a>", util.thunk(codecompanion.actions))
