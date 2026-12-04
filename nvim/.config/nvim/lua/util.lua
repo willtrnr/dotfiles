@@ -41,14 +41,26 @@ function M.if_nil(value, default)
    return value
 end
 
----When value is trythy, return if_true otherwise if_false
+---Execute a callback with the value if truthy
+---@generic T
+---@generic U
+---@param value T|nil
+---@param cb fun(T)|fun(T):U
+---@return U|nil
+function M.when(value, cb)
+   if value then
+      return cb(value)
+   end
+end
+
+---When value is truthy, return if_true otherwise if_false
 ---@generic T
 ---@param value any
 ---@param if_true T
 ---@param if_false T
 function M.ternary(value, if_true, if_false)
    if value then
-   return if_true
+      return if_true
    else
       return if_false
    end

@@ -411,6 +411,16 @@ if vim.fn.has("nvim-0.11.3") == 1 then
       end,
    })
 
+   util.when(vim.env["COPILOT_GH_HOST"], function(gh_host)
+      vim.lsp.config("copilot", {
+         settings = {
+            ["github-enterprise"] = {
+               uri = gh_host,
+            },
+         },
+      })
+   end)
+
    vim.lsp.config("fsautocomplete", {
       cmd = {
          "fsautocomplete",
