@@ -693,9 +693,6 @@ require("cursortab").setup({
       partial_accept = "<Tab>",
    },
    behavior = {
-      cursor_prediction = {
-         enabled = false,
-      },
       enabled_modes = { "insert" },
    },
    provider = util.ternary(

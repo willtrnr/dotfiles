@@ -36,7 +36,7 @@ macros:
   draft-n-max: 2
 
   ctk: q8_0
-  ctv: turbo3
+  ctv: q4_0
 
   temp: 0.6
   top-k: 20
@@ -95,7 +95,6 @@ macros:
     ${common}
     --cache-type-k ${ctk}
     --cache-type-v ${ctv}
-    --moe-cache soft
     --fit on
     --fit-target ${fit-target}
     --fit-ctx ${ctx}
@@ -129,6 +128,10 @@ macros:
     --dry-multiplier 0.8
     --dry-penalty-last-n 4096
 
+  liquid-common: >-
+    ${chat-common}
+    --reasoning-preserve
+
   nemotron-common: >-
     ${chat-common}
     --reasoning-preserve
@@ -156,6 +159,22 @@ models:
           context: "${ctx}"
           output: "${max-tokens}"
 
+  adriandj3/Liquid-Fusion-VL-2B:
+    name: Liquid Fusion VL 2B
+    cmd: >-
+      ${llama-server-hf}
+      ${liquid-common}
+      --image-max-tokens 4096
+    macros:
+      ctx: &ctx 128000
+    filters: *filters
+    metadata: *metadata
+    capabilities:
+      in: [text, image]
+      out: [text]
+      tools: true
+      context: *ctx
+
   empero-ai/Qwen3.8-9B-Distill:
     name: Qwen3.8 9B Distill
     cmd: >-
@@ -182,9 +201,24 @@ models:
       model: ${MODEL_ID}-qat-q4_0-gguf
       quant: Q4_0
       ctx: &ctx ${ctx-12b}
-      ctv: turbo4
       temp: 1.0
       top-k: 64
+    filters: *filters
+    metadata: *metadata
+    capabilities:
+      in: [text, image]
+      out: [text]
+      tools: true
+      context: *ctx
+
+  LiquidAI/LFM3-1.7B:
+    name: LFM3 1.7B
+    cmd: >-
+      ${llama-server-hf-gguf}
+      ${liquid-common}
+    macros:
+      quant: NVFP4
+      ctx: &ctx ${ctx-4b}
     filters: *filters
     metadata: *metadata
     capabilities:
@@ -236,8 +270,10 @@ routing:
           swap: true
           exclusive: false
           members:
+            - adriandj3/Liquid-Fusion-VL-2B
             - empero-ai/Qwen3.8-9B-Distill
             - google/gemma-4-12B-it
+            - LiquidAI/LFM3-1.7B
             - nvidia/NVIDIA-Nemotron-3-Nano-4B
 
         fim:
