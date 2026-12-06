@@ -14,8 +14,8 @@
         "apiKey": "sk-local"
       },
       "models": {
-        "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP": {
-          "name": "Qwen3.8 27B TURBO Fable Cold Fusion 735 882 Heretic Uncensored NEO CODER MAX",
+        "LiquidAI/LFM3-1.7B": {
+          "name": "LFM3 1.7B",
           "tool_call": true,
           "reasoning": true,
           "modalities": {
@@ -27,7 +27,25 @@
             ]
           },
           "limit": {
-            "context": 98304,
+            "context": 196608,
+            "output": 16384
+          }
+        },
+        "adriandj3/Liquid-Fusion-VL-2B": {
+          "name": "Liquid Fusion VL 2B",
+          "tool_call": true,
+          "reasoning": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 128000,
             "output": 16384
           }
         },
@@ -54,7 +72,8 @@
           "reasoning": true,
           "modalities": {
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "output": [
               "text"
@@ -79,23 +98,6 @@
           },
           "limit": {
             "context": 196608,
-            "output": 16384
-          }
-        },
-        "poolside/Laguna-XS-2.1": {
-          "name": "Laguna XS 2.1",
-          "tool_call": true,
-          "reasoning": true,
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 98304,
             "output": 16384
           }
         }
