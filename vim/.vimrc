@@ -121,7 +121,7 @@ if has('nvim')
   Plug 'dmtrKovalenko/fff.nvim'
 
   " Completion
-  Plug 'cursortab/cursortab.nvim', { 'do': 'cd server && go build' }
+  Plug 'willtrnr/cursortab.nvim', { 'branch': 'feat/expose-partial-accept', 'do': 'cd server && go build' }
   Plug 'joelazar/blink-calc'
   Plug 'olimorris/codecompanion.nvim'
   Plug 'onsails/lspkind.nvim'

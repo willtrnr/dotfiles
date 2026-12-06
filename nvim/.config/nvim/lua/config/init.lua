@@ -689,8 +689,8 @@ util.noremap({ "n", "v" }, "<leader><S-a>", util.thunk(codecompanion.actions))
 
 require("cursortab").setup({
    keymaps = {
-      accept = "<S-Tab>",
-      partial_accept = "<Tab>",
+      accept = false,
+      partial_accept = false,
    },
    behavior = {
       enabled_modes = { "insert" },
@@ -705,3 +705,22 @@ require("cursortab").setup({
       }
    )
 })
+
+local cursortab_ui = require("cursortab.ui")
+local cursortab_events = require("cursortab.events")
+
+util.noremap("i", "<Tab>", function()
+   if cursortab_ui.has_completion() then
+      cursortab_events.partial_accept()
+   else
+      return "\t"
+   end
+end)
+
+util.noremap("i", "<S-Tab>", function()
+   if cursortab_ui.has_completion() then
+      cursortab_events.accept()
+   else
+      return vim.keycode("<S-Tab>")
+   end
+end)

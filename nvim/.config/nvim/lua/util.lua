@@ -175,7 +175,7 @@ end
 
 ---Nicer API for IIFE scope pattern
 ---@generic T
----@param fn fun(): T
+---@param fn fun()|fun():T
 ---@return T
 function M.iife(fn)
    return fn()
