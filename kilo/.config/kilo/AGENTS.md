@@ -37,7 +37,8 @@ If rules conflict, lower-numbered priority wins:
 - Shell commands SHOULD NOT be used unless strictly necessary.
 - When writing instructions for agents, use the ASD-STE100 skill with RFC 2119 keyworks
   for clarity.
+- Use the `semble` skill for code search instead of Grep or Glob.
 
 ## Git & PRs/MRs
 
-- Mutating operations MUST NOT be used with Git.
+- Mutating operations MUST NOT be used with Git unless explicitly asked.

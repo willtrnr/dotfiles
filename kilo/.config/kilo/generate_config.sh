@@ -2,11 +2,11 @@
 
 jq --argjson models "$(curl -q http://localhost:12434/v1/models)" '.
   | .provider.local.models = add(
-      $models | .data[] | select(.meta.llamaswap.embedding // false | not) | {
+      $models | .data[] | select(.capabilities.function_calling) | {
         (.id): {
           name: .name // (.id | split("/") | .[-1] | gsub("[\\s_-]+"; " ")),
           tool_call: .capabilities.function_calling,
-          reasoning: .meta.llamaswap.reasoning,
+          reasoning: true,
           modalities: {
             input: .architecture.input_modalities,
             output: .architecture.output_modalities,

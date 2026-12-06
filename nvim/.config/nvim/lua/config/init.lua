@@ -382,6 +382,16 @@ if vim.fn.has("nvim-0.11.3") == 1 then
       capabilities = lsp_caps,
    })
 
+   util.when(vim.env["COPILOT_GH_HOST"], function(gh_host)
+      vim.lsp.config("copilot", {
+         settings = {
+            ["github-enterprise"] = {
+               uri = gh_host,
+            },
+         },
+      })
+   end)
+
    vim.lsp.config("jsonls", {
       settings = {
          json = {
@@ -410,16 +420,6 @@ if vim.fn.has("nvim-0.11.3") == 1 then
          config.settings.yaml.schemas = require("schemastore").yaml.schemas()
       end,
    })
-
-   util.when(vim.env["COPILOT_GH_HOST"], function(gh_host)
-      vim.lsp.config("copilot", {
-         settings = {
-            ["github-enterprise"] = {
-               uri = gh_host,
-            },
-         },
-      })
-   end)
 
    vim.lsp.config("fsautocomplete", {
       cmd = {
@@ -686,3 +686,25 @@ codecompanion.setup({
 })
 
 util.noremap({ "n", "v" }, "<leader><S-a>", util.thunk(codecompanion.actions))
+
+require("cursortab").setup({
+   keymaps = {
+      accept = "<S-Tab>",
+      partial_accept = "<Tab>",
+   },
+   behavior = {
+      cursor_prediction = {
+         enabled = false,
+      },
+      enabled_modes = { "insert" },
+   },
+   provider = util.ternary(
+      vim.env["COPILOT_GH_HOST"],
+      { type = "copilot" },
+      {
+         type = "sweep",
+         url = "http://localhost:12434",
+         model = "sweepai/sweep-next-edit-1.5B",
+      }
+   )
+})

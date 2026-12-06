@@ -121,8 +121,9 @@ if has('nvim')
   Plug 'dmtrKovalenko/fff.nvim'
 
   " Completion
-  Plug 'blinkresearchlabs/blink-edit.nvim'
+  Plug 'cursortab/cursortab.nvim', { 'do': 'cd server && go build' }
   Plug 'joelazar/blink-calc'
+  Plug 'olimorris/codecompanion.nvim'
   Plug 'onsails/lspkind.nvim'
   Plug 'saecki/crates.nvim', { 'tag': 'v0.7.*' }
   Plug 'saghen/blink.cmp', { 'tag': 'v1.*' }
@@ -152,7 +153,6 @@ if has('nvim')
   Plug 'scalameta/nvim-metals'
   Plug 'someone-stole-my-name/yaml-companion.nvim'
   Plug 'thehamsta/nvim-dap-virtual-text'
-  Plug 'olimorris/codecompanion.nvim'
 endif
 
 call plug#end()

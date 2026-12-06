@@ -20,9 +20,7 @@ macros:
   threads: 4
   threads-batch: ${threads}
 
-  fit-target: 768
-
-  cache-ram: 2048
+  parallel: 1
 
   ctx-1b: ${env.LLAMA_CTX_1B}
   ctx-4b: ${env.LLAMA_CTX_4B}
@@ -31,10 +29,8 @@ macros:
   ctx-16b: ${env.LLAMA_CTX_16B}
   ctx-20b: ${env.LLAMA_CTX_20B}
   ctx-24b: ${env.LLAMA_CTX_24B}
-  ctx-28b: ${env.LLAMA_CTX_28B}
-  ctx-32b: ${env.LLAMA_CTX_32B}
 
-  ctx: ${ctx-32b}
+  ctx: ${ctx-24b}
   max-tokens: 16384
   reasoning-budget: 8192
   draft-n-max: 2
@@ -50,122 +46,115 @@ macros:
   checkpoints: 4
   checkpoint-step: 8192
 
+  cache-ram: 4096
+
+  fit-target: 768
+
   llama-server-bin: /usr/bin/llama-server
 
   llama-server: >-
     ${llama-server-bin}
     --threads ${threads}
     --threads-batch ${threads-batch}
-    --ctx-size ${ctx}
-    --flash-attn on
     --load-mode none
-    --moe-cache soft
-    --fit on
-    --fit-target ${fit-target}
-    --fit-ctx ${ctx}
     --log-verbosity ${log-level}
-    --cache-ram ${cache-ram}
-    --no-cont-batching
+    --parallel ${parallel}
     --host 127.0.0.1
     --port ${PORT}
     --reuse-port
     --cors-origins localhost
     --no-ui
     --metrics
-    --threads-http 2
-    --jinja
+    --threads-http ${threads}
 
   llama-server-hf: >-
     ${llama-server}
     --hf-repo ${model}:${quant}
+    --alias ${MODEL_ID},${model}
 
   llama-server-hf-gguf: >-
     ${llama-server}
     --hf-repo ${model}-GGUF:${quant}
+    --alias ${MODEL_ID},${model}
 
-  gpu-only: >-
-    --n-gpu-layers all
-    --parallel 1
-
-  cpu-only: >-
-    --n-gpu-layers 0
-    --parallel ${threads}
+  common: >-
+    --ctx-size ${ctx}
+    --n-predict ${max-tokens}
+    --batch-size 4096
+    --ubatch-size 2048
+    --flash-attn on
+    --cache-ram ${cache-ram}
+    --cache-reuse 256
+    --slot-prompt-similarity 0.4
 
   draft-mtp: >-
     --spec-type draft-mtp
     --spec-draft-n-max ${draft-n-max}
 
-  checkpointing: >-
-    --ctx-checkpoints ${checkpoints}
-    --checkpoint-min-step ${checkpoint-step}
-
-  common: >-
-    ${checkpointing}
-    --batch-size 1024
-    --ubatch-size 512
+  chat-common: >-
+    ${common}
     --cache-type-k ${ctk}
     --cache-type-v ${ctv}
-    --n-predict ${max-tokens}
+    --moe-cache soft
+    --fit on
+    --fit-target ${fit-target}
+    --fit-ctx ${ctx}
     --temperature ${temp}
     --top-k ${top-k}
     --top-p ${top-p}
     --min-p ${min-p}
+    --ctx-checkpoints ${checkpoints}
+    --checkpoint-min-step ${checkpoint-step}
+    --no-cont-batching
+    --jinja
     --reasoning on
     --reasoning-budget ${reasoning-budget}
 
-  gemma-common: >-
+  fim-common: >-
     ${common}
+    --n-gpu-layers all
+    --temperature 0.2
+    --top-k 0
+    --top-p 1.0
+    --min-p 0.0
+    --repeat-penalty 1.0
+    --presence-penalty 0.0
+    --frequency-penalty 0.0
+    --cont-batching
+
+  gemma-common: >-
+    ${chat-common}
     --repeat-last-n 4096
     --repeat-penalty 1.08
     --dry-multiplier 0.8
     --dry-penalty-last-n 4096
 
-  laguna-common: >-
-    ${common}
-    --reasoning-preserve
-
   nemotron-common: >-
-    ${common}
+    ${chat-common}
     --reasoning-preserve
 
   qwen38-common: >-
-    ${common}
+    ${chat-common}
+
+  sweep-common: >-
+    ${fim-common}
 
 models:
-  .unused:
+  .template:
     cmd: /usr/bin/false ${PORT}
     unlisted: true
     filters: &filters
-      stripParams: "top_k,top_p,min_p"
+      stripParams: "top_k,top_p,min_p,samplers"
       setParams:
         temperature?: ${temp}
         max_tokens?: ${max-tokens}
     metadata: &metadata
       temperature: "${temp}"
       max_tokens: "${max-tokens}"
-      reasoning: true
       kilo:
         limit:
           context: "${ctx}"
           output: "${max-tokens}"
-
-  DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP:
-    name: Qwen3.8 27B TURBO Fable Cold Fusion 735 882 Heretic Uncensored NEO CODER MAX
-    cmd: >-
-      ${llama-server-hf-gguf}
-      --hf-file Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-LOW-MTP-${quant}.gguf
-      ${qwen38-common}
-      --no-mmproj
-    macros:
-      quant: IQ4_XS
-      ctx: &ctx ${ctx-28b}
-    filters: *filters
-    metadata: *metadata
-    capabilities:
-      in: [text]
-      out: [text]
-      tools: true
-      context: *ctx
 
   empero-ai/Qwen3.8-9B-Distill:
     name: Qwen3.8 9B Distill
@@ -188,31 +177,11 @@ models:
     cmd: >-
       ${llama-server-hf}
       ${gemma-common}
+      --image-max-tokens 1120
     macros:
       model: ${MODEL_ID}-qat-q4_0-gguf
       quant: Q4_0
       ctx: &ctx ${ctx-12b}
-      ctv: turbo4
-      temp: 1.0
-      top-k: 64
-    filters: *filters
-    metadata: *metadata
-    capabilities:
-      in: [text]
-      out: [text]
-      tools: true
-      context: *ctx
-
-  google/gemma-4-26B-A4B-it:
-    name: Gemma 4 26B A4B Instruct
-    cmd: >-
-      ${llama-server-hf}
-      ${gemma-common}
-      --no-mmproj
-    macros:
-      model: ${MODEL_ID}-qat-q4_0-gguf
-      quant: Q4_0
-      ctx: &ctx ${ctx-24b}
       ctv: turbo4
       temp: 1.0
       top-k: 64
@@ -239,38 +208,23 @@ models:
       tools: true
       context: *ctx
 
-  poolside/Laguna-XS-2.1:
-    name: Laguna XS 2.1
+  sweepai/sweep-next-edit-1.5B:
+    name: Sweep Next-Edit 1.5B
     cmd: >-
-      ${llama-server-hf-gguf}
-      ${laguna-common}
-      --no-mmproj
+      ${llama-server-hf}
+      ${sweep-common}
     macros:
-      ctx: &ctx ${ctx-32b}
+      quant: Q8_0
+      parallel: 2
+      ctx: &ctx 16384
     filters: *filters
     metadata: *metadata
     capabilities:
       in: [text]
       out: [text]
-      tools: true
+      tools: false
       context: *ctx
-
-  tngtech/NVIDIA-Nemotron-3.5-Lightning-30B-A3B:
-    name: NVIDIA Nemotron 3.5 Lightning 30B A3B
-    cmd: >-
-      ${llama-server-hf-gguf}
-      ${nemotron-common}
-    macros:
-      model: ${MODEL_ID}-NVFP4
-      quant: NVFP4
-      ctx: &ctx ${ctx-1b}
-    filters: *filters
-    metadata: *metadata
-    capabilities:
-      in: [text]
-      out: [text]
-      tools: true
-      context: *ctx
+      disableAuto: true
 
 routing:
   router:
@@ -282,12 +236,15 @@ routing:
           swap: true
           exclusive: false
           members:
-            - DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP
             - empero-ai/Qwen3.8-9B-Distill
             - google/gemma-4-12B-it
-            - google/gemma-4-26B-A4B-it
-            - poolside/Laguna-XS-2.1
-            - tngtech/NVIDIA-Nemotron-3.5-Lightning-30B-A3B
+            - nvidia/NVIDIA-Nemotron-3-Nano-4B
+
+        fim:
+          swap: true
+          exclusive: false
+          members:
+            - sweepai/sweep-next-edit-1.5B
 
   scheduler:
     use: fifo

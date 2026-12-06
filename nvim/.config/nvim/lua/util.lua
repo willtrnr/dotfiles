@@ -24,8 +24,18 @@ end
 ---@param fn function
 ---@return fun(...)
 function M.thunk(fn)
-   return function(...)
+   return function()
       fn()
+   end
+end
+
+---Create a function returning a constant value
+---@generic T
+---@param value T
+---@return fun():T
+function M.const(value)
+   return function()
+      return value
    end
 end
 
@@ -50,6 +60,17 @@ end
 function M.when(value, cb)
    if value then
       return cb(value)
+   end
+end
+
+---Execute a callback with the value if falsy
+---@generic T
+---@param value any
+---@param cb fun()|fun():T
+---@return T|nil
+function M.unless(value, cb)
+   if not value then
+      return cb()
    end
 end
 

@@ -65,23 +65,6 @@
             "output": 16384
           }
         },
-        "google/gemma-4-26B-A4B-it": {
-          "name": "Gemma 4 26B A4B Instruct",
-          "tool_call": true,
-          "reasoning": true,
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 131072,
-            "output": 16384
-          }
-        },
         "nvidia/NVIDIA-Nemotron-3-Nano-4B": {
           "name": "NVIDIA Nemotron 3 Nano 4B",
           "tool_call": true,
@@ -113,23 +96,6 @@
           },
           "limit": {
             "context": 98304,
-            "output": 16384
-          }
-        },
-        "tngtech/NVIDIA-Nemotron-3.5-Lightning-30B-A3B": {
-          "name": "NVIDIA Nemotron 3.5 Lightning 30B A3B",
-          "tool_call": true,
-          "reasoning": true,
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
             "output": 16384
           }
         }
@@ -389,14 +355,13 @@
       "enabled": false
     },
     "semble": {
-      "type": "local",
       "command": [
         "uvx",
-        "--quiet",
         "--from",
-        "semble[mcp]",
+        "semble[mcp]==0.9.0",
         "semble"
       ],
+      "type": "local",
       "enabled": true
     }
   }
