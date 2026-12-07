@@ -697,11 +697,13 @@ require("cursortab").setup({
    },
    provider = util.ternary(
       vim.env["COPILOT_GH_HOST"],
-      { type = "copilot" },
+      {
+         type = "copilot"
+      },
       {
          type = "sweep",
          url = "http://localhost:12434",
-         model = "sweepai/sweep-next-edit-1.5B",
+         model = "fim",
       }
    )
 })
@@ -710,7 +712,7 @@ local cursortab_ui = require("cursortab.ui")
 local cursortab_events = require("cursortab.events")
 
 util.noremap("i", "<Tab>", function()
-   if cursortab_ui.has_completion() then
+   if cursortab_ui.has_completion() and not cursortab_events.is_completing() then
       cursortab_events.partial_accept()
    else
       return "\t"
@@ -718,7 +720,7 @@ util.noremap("i", "<Tab>", function()
 end)
 
 util.noremap("i", "<S-Tab>", function()
-   if cursortab_ui.has_completion() then
+   if cursortab_ui.has_completion() and not cursortab_events.is_completing() then
       cursortab_events.accept()
    else
       return vim.keycode("<S-Tab>")

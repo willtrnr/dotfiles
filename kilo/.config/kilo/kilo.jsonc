@@ -25,10 +25,19 @@
             "output": [
               "text"
             ]
-          },
-          "limit": {
-            "context": 196608,
-            "output": 16384
+          }
+        },
+        "LiquidAI/LFM3-VL-2B": {
+          "name": "LFM3 VL 2B",
+          "tool_call": true,
+          "reasoning": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
           }
         },
         "adriandj3/Liquid-Fusion-VL-2B": {
@@ -43,10 +52,19 @@
             "output": [
               "text"
             ]
-          },
-          "limit": {
-            "context": 128000,
-            "output": 16384
+          }
+        },
+        "auto": {
+          "name": "Auto Model",
+          "tool_call": true,
+          "reasoning": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
           }
         },
         "empero-ai/Qwen3.8-9B-Distill": {
@@ -60,10 +78,6 @@
             "output": [
               "text"
             ]
-          },
-          "limit": {
-            "context": 196608,
-            "output": 16384
           }
         },
         "google/gemma-4-12B-it": {
@@ -78,10 +92,6 @@
             "output": [
               "text"
             ]
-          },
-          "limit": {
-            "context": 163840,
-            "output": 16384
           }
         },
         "nvidia/NVIDIA-Nemotron-3-Nano-4B": {
@@ -95,10 +105,19 @@
             "output": [
               "text"
             ]
-          },
-          "limit": {
-            "context": 196608,
-            "output": 16384
+          }
+        },
+        "small": {
+          "name": "Auto Small Model",
+          "tool_call": true,
+          "reasoning": true,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
           }
         }
       }
@@ -360,7 +379,7 @@
       "command": [
         "uvx",
         "--from",
-        "semble[mcp]==0.9.0",
+        "semble[mcp]",
         "semble"
       ],
       "type": "local",

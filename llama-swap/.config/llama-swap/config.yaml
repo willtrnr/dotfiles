@@ -1,5 +1,5 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/heads/main/config-schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/heads/main/docs/config-schema.json
 logLevel: info
 
 captureBuffer: 4
@@ -56,7 +56,6 @@ macros:
     ${llama-server-bin}
     --threads ${threads}
     --threads-batch ${threads-batch}
-    --load-mode none
     --log-verbosity ${log-level}
     --parallel ${parallel}
     --host 127.0.0.1
@@ -166,7 +165,7 @@ models:
       ${liquid-common}
       --image-max-tokens 4096
     macros:
-      ctx: &ctx 128000
+      ctx: &ctx ${ctx-16b}
     filters: *filters
     metadata: *metadata
     capabilities:
@@ -180,9 +179,8 @@ models:
     cmd: >-
       ${llama-server-hf-gguf}
       ${qwen38-common}
-      ${draft-mtp}
     macros:
-      ctx: &ctx ${ctx-8b}
+      ctx: &ctx ${ctx-12b}
     filters: *filters
     metadata: *metadata
     capabilities:
@@ -200,7 +198,7 @@ models:
     macros:
       model: ${MODEL_ID}-qat-q4_0-gguf
       quant: Q4_0
-      ctx: &ctx ${ctx-12b}
+      ctx: &ctx ${ctx-16b}
       temp: 1.0
       top-k: 64
     filters: *filters
@@ -219,6 +217,23 @@ models:
     macros:
       quant: NVFP4
       ctx: &ctx ${ctx-4b}
+    filters: *filters
+    metadata: *metadata
+    capabilities:
+      in: [text]
+      out: [text]
+      tools: true
+      context: *ctx
+
+  LiquidAI/LFM3-VL-2B:
+    name: LFM3 VL 2B
+    cmd: >-
+      ${llama-server-hf-gguf}
+      ${liquid-common}
+      --image-max-tokens 4096
+    macros:
+      quant: NVFP4
+      ctx: &ctx ${ctx-16b}
     filters: *filters
     metadata: *metadata
     capabilities:
@@ -250,7 +265,7 @@ models:
     macros:
       quant: Q8_0
       parallel: 2
-      ctx: &ctx 16384
+      ctx: &ctx 8192
     filters: *filters
     metadata: *metadata
     capabilities:
@@ -259,6 +274,47 @@ models:
       tools: false
       context: *ctx
       disableAuto: true
+
+selectors:
+  auto:
+    name: Auto Model
+    strategy: warm
+    targets:
+      - empero-ai/Qwen3.8-9B-Distill
+      - google/gemma-4-12B-it
+      - LiquidAI/LFM3-1.7B
+      - adriandj3/Liquid-Fusion-VL-2B
+      - nvidia/NVIDIA-Nemotron-3-Nano-4B
+    metadata: &virtual-metadata
+      <<: *metadata
+      architecture:
+        input_modalities: [text]
+        output_modalities: [text]
+      capabilities:
+        function_calling: true
+      context_length: "${ctx}"
+      context_window: "${ctx}"
+  small:
+    name: Auto Small Model
+    strategy: warm
+    targets:
+      - LiquidAI/LFM3-1.7B
+      - adriandj3/Liquid-Fusion-VL-2B
+      - nvidia/NVIDIA-Nemotron-3-Nano-4B
+      - empero-ai/Qwen3.8-9B-Distill
+    metadata: *virtual-metadata
+  vision:
+    name: Auto Vision Model
+    strategy: warm
+    targets:
+      - adriandj3/Liquid-Fusion-VL-2B
+      - google/gemma-4-12B-it
+      - LiquidAI/LFM3-VL-2B
+  fim:
+    name: Auto FIM Model
+    strategy: warm
+    targets:
+      - sweepai/sweep-next-edit-1.5B
 
 routing:
   router:
@@ -273,14 +329,25 @@ routing:
             - adriandj3/Liquid-Fusion-VL-2B
             - empero-ai/Qwen3.8-9B-Distill
             - google/gemma-4-12B-it
-            - LiquidAI/LFM3-1.7B
+            - LiquidAI/LFM3-VL-2B
             - nvidia/NVIDIA-Nemotron-3-Nano-4B
+
+        small:
+          swap: true
+          exclusive: false
+          members:
+            - LiquidAI/LFM3-1.7B
 
         fim:
           swap: true
           exclusive: false
+          persistent: true
           members:
             - sweepai/sweep-next-edit-1.5B
 
   scheduler:
     use: fifo
+
+peers:
+  ovms:
+    proxy: http://127.0.0.1:8466

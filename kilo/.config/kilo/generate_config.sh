@@ -2,7 +2,7 @@
 
 jq --argjson models "$(curl -q http://localhost:12434/v1/models)" '.
   | .provider.local.models = add(
-      $models | .data[] | select(.capabilities.function_calling) | {
+      $models | .data[] | (. * (.meta.llamaswap // {})) | select(.capabilities.function_calling) | {
         (.id): {
           name: .name // (.id | split("/") | .[-1] | gsub("[\\s_-]+"; " ")),
           tool_call: .capabilities.function_calling,
@@ -11,11 +11,11 @@ jq --argjson models "$(curl -q http://localhost:12434/v1/models)" '.
             input: .architecture.input_modalities,
             output: .architecture.output_modalities,
           },
-        } * (.meta.llamaswap.kilo // {}),
+        } * (.meta.kilo // {}),
       }
     )
   | .indexing |= . * (
-      $models | .data[] | select(.meta.llamaswap.embedding // false) | {
+      $models | .data[] | (. * (.meta.llamaswap // {})) | select(.meta.llamaswap.embedding // false) | {
         model: .id,
       } * (.meta.llamaswap.kilo // {})
     )
