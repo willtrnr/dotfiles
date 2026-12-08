@@ -40,20 +40,6 @@
             ]
           }
         },
-        "adriandj3/Liquid-Fusion-VL-2B": {
-          "name": "Liquid Fusion VL 2B",
-          "tool_call": true,
-          "reasoning": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
         "auto": {
           "name": "Auto Model",
           "tool_call": true,
