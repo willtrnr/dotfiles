@@ -134,7 +134,7 @@ models:
     filters: &filters
       stripParams: "top_k,top_p,min_p,samplers"
       setParams:
-        temperature?: ${temp}
+        temperature: ${temp}
         max_tokens?: ${max-tokens}
     metadata: &metadata
       temperature: "${temp}"
@@ -223,9 +223,8 @@ models:
       quant: NVFP4
       parallel: 2
       ctx: &ctx 49152
-      reasoning-budget: 512
-      ctk: q8_0
-      ctv: q8_0
+      ctk: f16
+      ctv: f16
       temp: 0.1
     filters: *filters
     metadata: *metadata
