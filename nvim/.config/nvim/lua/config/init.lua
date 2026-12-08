@@ -687,7 +687,8 @@ codecompanion.setup({
 
 util.noremap({ "n", "v" }, "<leader><S-a>", util.thunk(codecompanion.actions))
 
-require("cursortab").setup({
+local cursortab = require("cursortab")
+cursortab.setup({
    keymaps = {
       accept = false,
       partial_accept = false,
@@ -708,18 +709,15 @@ require("cursortab").setup({
    )
 })
 
-local cursortab_ui = require("cursortab.ui")
-local cursortab_events = require("cursortab.events")
-
 util.noremap("i", "<Tab>",
    function()
-      return cursortab_ui.has_completion() and cursortab_events.partial_accept() and "" or "<Tab>"
+      return cursortab.partial_accept() and "" or "<Tab>"
    end,
    { expr = true }
 )
 util.noremap("i", "<S-Tab>",
    function()
-      return cursortab_events.accept() and "" or "<S-Tab>"
+      return cursortab.accept() and "" or "<S-Tab>"
    end,
    { expr = true }
 )
