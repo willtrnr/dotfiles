@@ -708,30 +708,18 @@ require("cursortab").setup({
    )
 })
 
+local cursortab_ui = require("cursortab.ui")
 local cursortab_events = require("cursortab.events")
 
-util.noremap(
-   "i",
-   "<Tab>",
+util.noremap("i", "<Tab>",
    function()
-      if not cursortab_events.partial_accept() then
-         return vim.keycode("<Tab>")
-      else
-         return ""
-      end
+      return cursortab_ui.has_completion() and cursortab_events.partial_accept() and "" or "<Tab>"
    end,
    { expr = true }
 )
-
-util.noremap(
-   "i",
-   "<S-Tab>",
+util.noremap("i", "<S-Tab>",
    function()
-      if not cursortab_events.accept() then
-         return vim.keycode("<S-Tab>")
-      else
-         return ""
-      end
+      return cursortab_events.accept() and "" or "<S-Tab>"
    end,
    { expr = true }
 )
