@@ -696,17 +696,11 @@ cursortab.setup({
    behavior = {
       enabled_modes = { "insert" },
    },
-   provider = util.ternary(
-      vim.env["COPILOT_GH_HOST"],
-      {
-         type = "copilot"
-      },
-      {
-         type = "sweep",
-         url = "http://localhost:12434",
-         model = "fim",
-      }
-   )
+   provider = {
+      type = "sweep",
+      url = "http://localhost:12434",
+      model = "fim",
+   },
 })
 
 util.noremap("i", "<Tab>",
