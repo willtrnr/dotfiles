@@ -327,6 +327,9 @@
     },
     "github_get_file_contents": {
       "*": "allow"
+    },
+    "semble_search": {
+      "*": "allow"
     }
   },
   "mcp": {
