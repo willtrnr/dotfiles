@@ -252,6 +252,23 @@ models:
       context: *ctx
       disableAuto: true
 
+  henrik3/sweep-next-edit-v2-7B:
+    name: Sweep Next-Edit v2 7B
+    cmd: >-
+      ${llama-server-hf-gguf}
+      ${sweep-common}
+    macros:
+      parallel: 2
+      ctx: &ctx 16384
+    filters: *filters
+    metadata: *metadata
+    capabilities:
+      in: [text]
+      out: [text]
+      tools: false
+      context: *ctx
+      disableAuto: true
+
 selectors:
   auto:
     name: Auto Model
@@ -288,6 +305,7 @@ selectors:
     strategy: warm
     targets:
       - sweepai/sweep-next-edit-1.5B
+      - henrik3/sweep-next-edit-v2-7B
 
 routing:
   router:
@@ -301,8 +319,9 @@ routing:
           members:
             - empero-ai/Qwen3.8-9B-Distill
             - google/gemma-4-12B-it
-            - nvidia/NVIDIA-Nemotron-3-Nano-4B
+            - henrik3/sweep-next-edit-v2-7B
             - LiquidAI/LFM3-VL-2B
+            - nvidia/NVIDIA-Nemotron-3-Nano-4B
 
         small:
           swap: true
