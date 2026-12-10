@@ -292,32 +292,38 @@ local function lsp_on_attach(client, bufnr)
    ---@return boolean
    local function lsp_noremap(cap, key, action)
       if caps[cap] then
-         util.noremap("n", key, action, bufnr)
+         util.noremap("n", key, util.thunk(action), bufnr)
          return true
       end
       return false
    end
 
    -- Show symbol documentation
-   lsp_noremap("hoverProvider", "<leader>d", util.thunk(vim.lsp.buf.hover))
+   lsp_noremap("hoverProvider", "<leader>d", vim.lsp.buf.hover)
 
    -- Show signature help
-   lsp_noremap("signatureHelpProvider", "<C-s>", util.thunk(vim.lsp.buf.signature_help))
+   lsp_noremap("signatureHelpProvider", "<C-s>", vim.lsp.buf.signature_help)
 
    -- Code navigation
-   lsp_noremap("definitionProvider", "gd", util.thunk(vim.lsp.buf.definition))
-   lsp_noremap("typeDefinitionProvider", "gy", util.thunk(vim.lsp.buf.type_definition))
-   lsp_noremap("implementationProvider", "gi", util.thunk(vim.lsp.buf.implementation))
-   lsp_noremap("referencesProvider", "gr", util.thunk(vim.lsp.buf.references))
+   lsp_noremap("definitionProvider", "gd", snacks.picker.lsp_definitions)
+   lsp_noremap("declarationProvider", "gD", snacks.picker.lsp_declarations)
+   lsp_noremap("referencesProvider", "gr", snacks.picker.lsp_references)
+   lsp_noremap("implementationProvider", "gi", snacks.picker.lsp_implementations)
+   lsp_noremap("typeDefinitionProvider", "gy", snacks.picker.lsp_type_definitions)
+   lsp_noremap("documentSymbolProvider", "gs", snacks.picker.lsp_symbols)
+   lsp_noremap("workspaceSymbolProvider", "<leader>s", snacks.picker.lsp_workspace_symbols)
 
    -- Rename symbol
-   lsp_noremap("renameProvider", "<leader>r", util.thunk(vim.lsp.buf.rename))
+   lsp_noremap("renameProvider", "<leader>r", vim.lsp.buf.rename)
 
    -- Format
-   lsp_noremap("documentFormattingProvider", "<leader>f", util.thunk(vim.lsp.buf.format))
+   lsp_noremap("documentFormattingProvider", "<leader>f", vim.lsp.buf.format)
+   if caps["documentRangeFormattingProvide"] then
+      util.noremap("v", "<leader>f", util.thunk(vim.lsp.buf.format), bufnr)
+   end
 
    -- Code actions
-   if lsp_noremap("codeActionProvider", "<leader>a", util.thunk(vim.lsp.buf.code_action)) then
+   if lsp_noremap("codeActionProvider", "<leader>a", vim.lsp.buf.code_action) then
       vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave", "CursorHold" }, {
          group = augroup,
          buffer = bufnr,
@@ -326,7 +332,7 @@ local function lsp_on_attach(client, bufnr)
    end
 
    -- Code lens
-   if lsp_noremap("codeLensProvider", "<leader>l", util.thunk(vim.lsp.codelens.run)) then
+   if lsp_noremap("codeLensProvider", "<leader>l", vim.lsp.codelens.run) then
       if vim.fn.has("nvim-0.12") == 1 then
          vim.lsp.codelens.enable(true, { bufnr = bufnr })
       else
@@ -399,6 +405,7 @@ if vim.fn.has("nvim-0.11.3") == 1 then
          },
       },
       before_init = function(_params, config)
+         ---@diagnostic disable-next-line: inject-field
          config.settings.json.schemas = require("schemastore").json.schemas()
       end,
    })
@@ -417,6 +424,7 @@ if vim.fn.has("nvim-0.11.3") == 1 then
          },
       },
       before_init = function(_params, config)
+         ---@diagnostic disable-next-line: inject-field
          config.settings.yaml.schemas = require("schemastore").yaml.schemas()
       end,
    })
@@ -447,11 +455,12 @@ if vim.fn.has("nvim-0.11.3") == 1 then
          vim.api.nvim_create_user_command(
             "FSharpLoadProject",
             function(opts)
+               ---@diagnostic disable-next-line: param-type-mismatch
                client:notify("fsharp/workspaceLoad", {
                   TextDocuments = util.imap(
                      opts.fargs,
                      function(arg)
-                        return { Uri = vim.uri_from_fname(vim.fs.abspath(arg)) }
+                        return { Uri = vim.uri.from_fname(vim.fs.abspath(arg)) }
                      end
                   ),
                })
