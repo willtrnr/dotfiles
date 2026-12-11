@@ -229,9 +229,9 @@ models:
     filters: *filters
     metadata: *metadata
     capabilities:
-      in: [text]
+      in: [text, image]
       out: [text]
-      tools: true
+      tools: false
       context: *ctx
 
   sweepai/sweep-next-edit-1.5B:
