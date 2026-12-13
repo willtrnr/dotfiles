@@ -73,7 +73,11 @@ snacks.setup({
          return {
             cycle = true,
             preset = util.ternary(
-               source ~= nil and (string.match(source, "[Ff]ile") or string.match(source, "[Gg]rep")),
+               source ~= nil and (
+                  string.match(source, "[Ff]ile")
+                  or string.match(source, "[Gg]rep")
+                  or string.match(source, "[Ll]sp")
+               ),
                vim.o.columns >= 120 and "default" or "vertical",
                "select"
             ),

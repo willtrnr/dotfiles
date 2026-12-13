@@ -227,14 +227,8 @@
       "yarn *": "allow",
       "yq *": "allow"
     },
-    "deepwiki_*": {
-      "*": "allow"
-    },
     "doom_loop": "deny",
     "edit": {
-      "*": "allow"
-    },
-    "excel_*": {
       "*": "allow"
     },
     "external_directory": {
@@ -252,34 +246,13 @@
       "~/.sbt/*": "allow",
       "~/go/*": "allow"
     },
-    "ghidra_*": {
-      "*": "allow"
-    },
-    "github_get_*": {
-      "*": "allow"
-    },
-    "github_list_*": {
-      "*": "allow"
-    },
     "github_pull_request_read": {
-      "*": "allow"
-    },
-    "github_search_*": {
       "*": "allow"
     },
     "glob": {
       "*": "allow"
     },
     "grep": {
-      "*": "allow"
-    },
-    "kilo_memory_*": {
-      "*": "allow"
-    },
-    "linear_get_*": {
-      "*": "allow"
-    },
-    "linear_list_*": {
       "*": "allow"
     },
     "list": {
@@ -295,9 +268,6 @@
     "semantic_search": {
       "*": "deny"
     },
-    "semble_*": {
-      "*": "allow"
-    },
     "skill": {
       "*": "allow"
     },
@@ -307,9 +277,6 @@
     "todowrite": "allow",
     "webfetch": "allow",
     "websearch": "allow",
-    "windbg_*": {
-      "*": "allow"
-    },
     "context7_resolve-library-id": {
       "*": "allow"
     },
@@ -329,63 +296,6 @@
       "*": "allow"
     },
     "semble_search": {
-      "*": "allow"
-    },
-    "zword_list_store": {
-      "*": "allow"
-    },
-    "zword_list_classes": {
-      "*": "allow"
-    },
-    "zword_search_strings": {
-      "*": "allow"
-    },
-    "zword_find_function": {
-      "*": "allow"
-    },
-    "zword_inspect_artifact": {
-      "*": "allow"
-    },
-    "zword_find_string": {
-      "*": "allow"
-    },
-    "zword_list_functions": {
-      "*": "allow"
-    },
-    "zword_read_pe_exports": {
-      "*": "allow"
-    },
-    "zword_decompile": {
-      "*": "allow"
-    },
-    "zword_read_class": {
-      "*": "allow"
-    },
-    "zword_read_pe_imports": {
-      "*": "allow"
-    },
-    "zword_read_pe_delay_imports": {
-      "*": "allow"
-    },
-    "zword_instructions_at": {
-      "*": "allow"
-    },
-    "zword_read_native_bytes": {
-      "*": "allow"
-    },
-    "zword_read_pe_resources": {
-      "*": "allow"
-    },
-    "zword_read_artifact_bytes": {
-      "*": "allow"
-    },
-    "zword_search_bytes": {
-      "*": "allow"
-    },
-    "zword_import_artifact": {
-      "*": "allow"
-    },
-    "zword_xrefs": {
       "*": "allow"
     }
   },
